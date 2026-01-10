@@ -81,3 +81,40 @@ function ds45_render_category_posts_list( int $cat_id, int $per_page = 20 ): voi
 
     wp_reset_postdata();
 }
+
+/**
+ * Output a minimal cookie consent banner for analytics.
+ */
+add_action( 'wp_footer', function () {
+    ?>
+    <div id="cookie-consent" class="cookie-consent" hidden>
+        <div class="cookie-consent__inner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+            <p class="cookie-consent__text">
+                I use analytics cookies (Microsoft Clarity) to understand how the site is used and improve content.
+            </p>
+            <div class="cookie-consent__actions">
+                <button type="button" class="cookie-consent__btn" data-consent="accept">Accept analytics</button>
+                <button type="button" class="cookie-consent__btn" data-consent="decline">Decline</button>
+                <a class="cookie-consent__link" href="/privacy-policy/">Learn more</a>
+            </div>
+        </div>
+    </div>
+    <?php
+}, 20 );
+
+add_action( 'wp_enqueue_scripts', function () {
+    wp_enqueue_script(
+        'cookie-consent',
+        get_stylesheet_directory_uri() . '/assets/js/cookie-consent.js',
+        array(),
+        '1.0.0',
+        true
+    );
+
+    wp_enqueue_style(
+        'cookie-consent',
+        get_stylesheet_directory_uri() . '/assets/css/cookie-consent.css',
+        array(),
+        '1.0.0'
+    );
+} );
